@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- Support for CozyLife plugs and switches: detection by IP address, network discovery and on/off control. No device key is needed.
+- "Find plugs" lists eWeLink and CozyLife devices together.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
@@ -32,5 +39,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Device key retrieval through eWeLink sign-in.
 - Low-battery notification and start at sign-in on Windows.
 
+[1.2.0]: https://github.com/asiqur-rahman/smart-charge-guard/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/asiqur-rahman/smart-charge-guard/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/asiqur-rahman/smart-charge-guard/releases/tag/v1.0.0

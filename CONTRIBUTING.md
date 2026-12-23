@@ -43,4 +43,4 @@ Tests use Node's built-in test runner and need no plug: plug requests are checke
 
 ## Adding another plug brand
 
-Plug control lives in `src/ewelink.js` (commands) and `src/discover.js` (finding plugs). A new brand needs the same three operations: detect the plug at an address, switch it on or off, and optionally discover it on the network. Open an issue first to agree on the approach.
+Each brand has its own module (`src/ewelink.js` with `src/discover.js`, and `src/cozylife.js`), and `src/plugs.js` chooses between them. A new brand needs the same three operations, registered in `src/plugs.js`: detect the plug at an address, switch it on or off, and optionally discover it on the network. `src/cozylife.js` is the simplest example to follow. Open an issue first to agree on the approach.

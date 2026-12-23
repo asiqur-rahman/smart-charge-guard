@@ -20,7 +20,7 @@ labels: bug
 - Smart Charge Guard version (`npm ls -g smart-charge-guard`):
 - Operating system:
 - Node.js version (`node --version`):
-- Plug model, and whether it is paired with the eWeLink app or in DIY mode:
+- Plug brand and model (for eWeLink: paired with the app, or DIY mode):
 
 **Log**
 

@@ -3,7 +3,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const config = require('./config');
-const { discover } = require('./discover');
+const plugs = require('./plugs');
 const oauth = require('./oauth');
 const startup = require('./startup');
 const { version } = require('../package.json');
@@ -71,8 +71,7 @@ function startServer(controller, log, port, { onQuit = () => {} } = {}) {
           });
 
         case 'GET /api/discover': {
-          const list = await discover(6000);
-          return json(200, { devices: list.map(({ ip, deviceId, type, encrypted }) => ({ ip, deviceId, type, encrypted })) });
+          return json(200, { devices: await plugs.discover(6000) });
         }
 
         case 'POST /api/config': {
@@ -81,7 +80,7 @@ function startServer(controller, log, port, { onQuit = () => {} } = {}) {
           const ipChanged = typeof body.ip === 'string' && body.ip.trim() !== cfg.ip;
           if (typeof body.ip === 'string') cfg.ip = body.ip.trim();
           for (const k of ['onBelow', 'offAbove']) if (body[k] !== undefined) cfg[k] = Number(body[k]);
-          if (ipChanged) Object.assign(cfg, { mode: '', deviceId: '', deviceKey: '' }); // a different plug
+          if (ipChanged) Object.assign(cfg, { mode: '', deviceId: '', deviceKey: '', port: config.DEFAULTS.port }); // a different plug
           if (typeof body.deviceKey === 'string' && body.deviceKey.trim()) cfg.deviceKey = body.deviceKey.trim();
           config.save(cfg);
           log(`Settings saved: ip=${cfg.ip} on<=${cfg.onBelow}% off>=${cfg.offAbove}%`);

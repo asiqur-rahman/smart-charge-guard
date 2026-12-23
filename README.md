@@ -78,7 +78,7 @@ To get back to the settings page later, click the tray icon or run `smart-charge
 
 ## Device key
 
-Plugs that are paired with the eWeLink mobile app encrypt local commands. To control such a plug, Smart Charge Guard needs the plug's device key. This is a one-time step; plugs in Sonoff DIY mode skip it entirely, and the settings page tells you which kind you have.
+Only eWeLink plugs that are paired with the eWeLink mobile app need this step. They encrypt local commands, so Smart Charge Guard needs the plug's device key once. CozyLife plugs and Sonoff plugs in DIY mode skip it entirely, and the settings page tells you which kind you have.
 
 1. Sign in at [dev.ewelink.cc](https://dev.ewelink.cc) and create an app. The free personal plan is sufficient.
 2. Set the app's redirect URL to:
@@ -110,10 +110,12 @@ The rule is stateless: if a command does not take effect, it is sent again at th
 | --- | --- |
 | eWeLink / Sonoff single-channel plugs and switches, paired with the eWeLink app (encrypted LAN mode) | Supported, needs a device key |
 | Sonoff devices in DIY mode | Supported, no key needed |
+| CozyLife plugs and switches (local control on TCP port 5555) | Supported, no key needed |
 | Multi-channel eWeLink devices | Not yet supported |
+| Multi-gang CozyLife switches | All channels are switched together |
 | Other brands | Planned |
 
-Plug control is implemented from eWeLink's published LAN protocol and covered by automated tests against a simulated plug. If your plug model behaves differently, please [open an issue](https://github.com/asiqur-rahman/smart-charge-guard/issues) with the model name.
+The brand and protocol are detected automatically from the plug's address. Plug control is implemented from eWeLink's published LAN protocol and CozyLife's official Home Assistant integration, and covered by automated tests against simulated plugs. If your plug model behaves differently, please [open an issue](https://github.com/asiqur-rahman/smart-charge-guard/issues) with the model name.
 
 ## Configuration
 
@@ -137,7 +139,9 @@ If `config.json` becomes unreadable, the app sets it aside as `config.damaged-<t
 
 **The tray icon is not visible.** Windows hides new icons in the overflow area: click the `^` arrow next to the clock, then drag the icon onto the taskbar to keep it visible. `smart-charge-guard status` confirms whether the app is running.
 
-**Find plugs shows nothing.** Check that the laptop and the plug are on the same Wi-Fi network and not separated by a guest network or client isolation. Firewalls that block mDNS (UDP port 5353) also prevent discovery; typing the IP address still works.
+**Find plugs shows nothing.** Check that the laptop and the plug are on the same Wi-Fi network and not separated by a guest network or client isolation. Firewalls that block mDNS (UDP port 5353, eWeLink) or UDP broadcasts (port 6095, CozyLife) also prevent discovery; typing the IP address still works.
+
+**A CozyLife plug is not detected even by IP address.** The plug must accept local connections on TCP port 5555. Some CozyLife firmware versions do not offer local control; those plugs cannot be used.
 
 **"Plug rejected the command (wrong device key?)".** The saved key does not belong to this plug. Repeat the [device key](#device-key) step. A plug that was removed from the eWeLink app and paired again gets a new key.
 

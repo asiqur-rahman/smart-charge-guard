@@ -136,7 +136,7 @@
     <div class="field">
       <label for="ip">Plug IP address</label>
       <div class="row">
-        <input id="ip" placeholder="192.168.0.4" inputmode="decimal" autocomplete="off" spellcheck="false">
+        <input id="ip" placeholder="192.168.1.50" inputmode="decimal" autocomplete="off" spellcheck="false">
         <button class="fit" id="find">Find plugs</button>
       </div>
       <div id="found"></div>
@@ -225,9 +225,10 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
 function showConfig(c) {
   const tag = $('modeTag');
   tag.hidden = !c.ip || !c.mode;
-  tag.textContent = c.mode === 'diy' ? 'DIY mode' : 'eWeLink app mode';
+  tag.textContent = c.mode === 'cozylife' ? 'CozyLife' : c.mode === 'diy' ? 'eWeLink DIY mode' : 'eWeLink app mode';
   $('mode').textContent = !c.ip ? 'Press Find plugs to search your Wi-Fi network, or type the address.'
-    : c.mode === 'diy' ? 'Detected in DIY mode. No device key is needed.'
+    : c.mode === 'cozylife' ? `Detected as CozyLife device ${c.deviceId || '(unknown)'}. No device key is needed.`
+    : c.mode === 'diy' ? 'Detected as an eWeLink plug in DIY mode. No device key is needed.'
     : c.mode === 'encrypted' ? `Detected as device ${c.deviceId || '(unknown)'}, paired with the eWeLink app.`
     : 'Not detected yet. Press Save settings to detect it.';
   $('keySection').hidden = c.mode !== 'encrypted';
@@ -305,7 +306,7 @@ $('find').onclick = () => busy($('find'), async () => {
       const name = document.createElement('b');
       name.textContent = d.ip;
       const info = document.createElement('span');
-      info.textContent = `${d.type || 'device'} ${d.deviceId} · ${d.encrypted ? 'needs device key' : 'no key needed'}`;
+      info.textContent = `${d.brand} ${d.type} ${d.deviceId} · ${d.needsKey ? 'needs device key' : 'no key needed'}`;
       b.append(name, info);
       b.onclick = () => { $('ip').value = d.ip; $('found').textContent = ''; $('save').click(); };
       $('found').append(b);

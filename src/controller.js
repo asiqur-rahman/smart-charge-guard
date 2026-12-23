@@ -1,6 +1,6 @@
 const { getBattery } = require('./battery');
-const ewelink = require('./ewelink');
-const { discover: lanDiscover } = require('./discover');
+const plugs = require('./plugs');
+const lanDiscover = plugs.discover;
 
 // Pure rule. Uses "charger connected" rather than "charging" because Windows
 // reports "not charging" near full even while the charger is powered.
@@ -26,13 +26,14 @@ class Controller {
     this.busy = false;
   }
 
-  // Detect DIY vs encrypted once per IP and remember it in the settings.
+  // Detect the plug's brand and protocol once per IP and remember it in the settings.
   async detect() {
     const cfg = this.loadConfig();
     if (!cfg.ip) throw new Error('Plug IP is not set');
-    const res = await ewelink.probe(cfg.ip, cfg.port);
+    const res = await plugs.probe(cfg.ip);
     if (!res.reachable) throw new Error(`Could not reach a plug at ${cfg.ip}: ${res.error}`);
     cfg.mode = res.mode;
+    cfg.port = res.port;
     if (res.deviceId) cfg.deviceId = res.deviceId;
     this.saveConfig(cfg);
     this.log(`Detected plug at ${cfg.ip}: mode=${cfg.mode} deviceId=${cfg.deviceId || '(none)'} via ${res.via}`);
@@ -56,12 +57,12 @@ class Controller {
     let cfg = this.loadConfig();
     if (!cfg.mode) cfg = await this.detect();
     try {
-      await ewelink.setSwitch(cfg, on);
+      await plugs.setSwitch(cfg, on);
     } catch (e) {
       if (e.fatal) throw e; // the plug answered, or settings are incomplete: moving on will not help
       const moved = await this.relocate(cfg);
       if (!moved) throw e;
-      await ewelink.setSwitch(moved, on);
+      await plugs.setSwitch(moved, on);
     }
     this.state.lastAction = { action: on ? 'on' : 'off', at: new Date().toISOString(), reason };
     this.state.lastError = null;

@@ -1,7 +1,7 @@
 {
   "name": "smart-charge-guard",
-  "version": "1.1.0",
-  "description": "Automatically keeps a laptop battery between two charge levels by switching a smart plug on the charger. Local-network control, browser-based setup and a system tray icon.",
+  "version": "1.2.0",
+  "description": "Automatically keeps a laptop battery between two charge levels by switching an eWeLink, Sonoff or CozyLife smart plug on the charger. Local-network control, browser-based setup and a system tray icon.",
   "keywords": [
     "battery",
     "laptop",
@@ -12,6 +12,7 @@
     "smart-plug",
     "ewelink",
     "sonoff",
+    "cozylife",
     "home-automation",
     "system-tray",
     "cli"
