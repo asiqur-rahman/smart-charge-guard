@@ -1,10 +1,10 @@
-const { Bonjour } = require('bonjour-service');
 
 // Browse the LAN for eWeLink devices (mDNS service type _ewelink._tcp).
 // Plugs do not answer every query, so the question is repeated every second.
 // Resolves with [{ deviceId, ip, port, encrypted, type, txt }]; stops early
 // once the device at `untilIp` has been seen.
 function discover(timeoutMs = 8000, untilIp = null) {
+  const { Bonjour } = require('bonjour-service'); // loaded on first search only
   return new Promise((resolve) => {
     const bonjour = new Bonjour();
     const found = new Map();

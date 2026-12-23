@@ -35,7 +35,7 @@ Smart Charge Guard watches the laptop's battery and switches a smart plug on the
 - **Plug discovery.** Finds compatible plugs on your network, and follows the plug automatically if your router gives it a new address.
 - **Low-battery alert.** If the plug cannot be reached while the battery is low, a desktop notification warns you (Windows).
 - **Start at sign-in.** One checkbox makes it start with Windows.
-- **Small footprint.** A single Node.js process with two dependencies and no desktop framework.
+- **Small footprint.** No desktop framework and two dependencies. On Windows it idles at roughly 70 MB of memory in total and a fraction of one percent of CPU.
 
 ## Requirements
 
@@ -137,7 +137,7 @@ If `config.json` becomes unreadable, the app sets it aside as `config.damaged-<t
 
 ## Troubleshooting
 
-**The tray icon is not visible.** Windows hides new icons in the overflow area: click the `^` arrow next to the clock, then drag the icon onto the taskbar to keep it visible. `smart-charge-guard status` confirms whether the app is running.
+**The tray icon is not visible.** Windows hides new icons in the overflow area: click the `^` arrow next to the clock, then drag the green lightning icon onto the taskbar to keep it visible. Alternatively open Settings > Personalization > Taskbar > Other system tray icons and switch on the entry named "Windows PowerShell" (the icon is drawn by a small PowerShell helper, so Windows lists it under that name). `smart-charge-guard status` confirms whether the app is running.
 
 **Find plugs shows nothing.** Check that the laptop and the plug are on the same Wi-Fi network and not separated by a guest network or client isolation. Firewalls that block mDNS (UDP port 5353, eWeLink) or UDP broadcasts (port 6095, CozyLife) also prevent discovery; typing the IP address still works.
 

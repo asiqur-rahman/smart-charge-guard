@@ -1,6 +1,7 @@
 const path = require('path');
 const { spawn } = require('child_process');
 const config = require('./config');
+const battery = require('./battery');
 const { Controller } = require('./controller');
 const { log } = require('./logger');
 const { notify } = require('./notify');
@@ -66,8 +67,10 @@ async function runForeground({ open = true } = {}) {
 
   log(`Started. Settings page: ${url}`);
   log(`Plug ${cfg.ip || '(not set yet)'}: ON at <=${cfg.onBelow}%, OFF at >=${cfg.offAbove}%, checking every ${cfg.pollSeconds}s`);
-  controller.start();
-  startTray({ url, log, onQuit: () => shutdown('quit from tray icon') });
+  // The helper reports the battery within a few seconds; starting the checks
+  // just after it avoids one slow fallback reading at startup.
+  const tray = startTray({ url, log, onQuit: () => shutdown('quit from tray icon'), onBattery: battery.setLive });
+  setTimeout(() => controller.start(), tray ? 4000 : 0);
   if (open) openBrowser(url);
 }
 

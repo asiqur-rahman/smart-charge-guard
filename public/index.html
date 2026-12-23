@@ -7,106 +7,170 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232f7d4f'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root {
-    color-scheme: light dark;
-    --bg: #f4f6f5; --card: #ffffff; --text: #17201b; --muted: #5d6b64; --line: #dde3e0;
-    --accent: #2f7d4f; --accent-text: #ffffff; --accent-soft: #e4f1e9;
-    --bad: #b3372b; --bad-soft: #fbeae8; --warn: #9a6400; --warn-soft: #fdf2d8;
-    --track: #e6ebe8; --field: #ffffff;
-    --shadow: 0 1px 2px rgba(16, 32, 24, .06), 0 4px 16px rgba(16, 32, 24, .05);
+    color-scheme: dark light;
+    --bg: #070b0a; --bg2: #0c1311;
+    --card: rgba(255, 255, 255, .035); --card-line: rgba(255, 255, 255, .09); --card-top: rgba(255, 255, 255, .14);
+    --text: #eef4f0; --muted: #93a39a; --faint: #5f6f67;
+    --a1: #34d399; --a2: #22d3ee; --accent: #34d399; --on-accent: #04130c;
+    --bad: #fb7185; --bad-soft: rgba(251, 113, 133, .12); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .12); --ok-soft: rgba(52, 211, 153, .12);
+    --field: rgba(0, 0, 0, .28); --track: rgba(255, 255, 255, .08);
+    --glow1: rgba(52, 211, 153, .16); --glow2: rgba(34, 211, 238, .10);
+    --shadow: 0 1px 0 var(--card-top) inset, 0 24px 48px -24px rgba(0, 0, 0, .7);
   }
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: light) {
     :root {
-      --bg: #0f1412; --card: #171d1a; --text: #e8eeea; --muted: #9aa8a0; --line: #2a332e;
-      --accent: #46a86e; --accent-text: #06120b; --accent-soft: #17301f;
-      --bad: #ef8377; --bad-soft: #3a1c19; --warn: #e5b454; --warn-soft: #33290f;
-      --track: #252d29; --field: #121815;
-      --shadow: none;
+      --bg: #eef3f0; --bg2: #f7faf8;
+      --card: rgba(255, 255, 255, .82); --card-line: rgba(16, 40, 28, .09); --card-top: rgba(255, 255, 255, .9);
+      --text: #0f1c16; --muted: #56675e; --faint: #8a9a91;
+      --a1: #0f9f6e; --a2: #0891b2; --accent: #0f9f6e; --on-accent: #ffffff;
+      --bad: #be123c; --bad-soft: rgba(190, 18, 60, .08); --warn: #a16207; --warn-soft: rgba(161, 98, 7, .10); --ok-soft: rgba(15, 159, 110, .10);
+      --field: rgba(255, 255, 255, .9); --track: rgba(16, 40, 28, .09);
+      --glow1: rgba(15, 159, 110, .14); --glow2: rgba(8, 145, 178, .10);
+      --shadow: 0 1px 0 var(--card-top) inset, 0 18px 40px -24px rgba(16, 40, 28, .35);
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 620px; margin: 0 auto; padding: 28px 16px 40px; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(900px 480px at 12% -8%, var(--glow1), transparent 62%),
+      radial-gradient(760px 460px at 96% 4%, var(--glow2), transparent 60%),
+      linear-gradient(var(--bg2), var(--bg));
+    background-attachment: fixed;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 30px 20px 44px; }
 
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-  header svg { flex: none; }
-  header h1 { font-size: 19px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
+  /* Header */
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .logo { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none;
+    background: linear-gradient(140deg, var(--a1), var(--a2)); box-shadow: 0 8px 22px -8px var(--a1); }
+  header h1 { font-size: 18px; font-weight: 650; margin: 0; letter-spacing: -.015em; line-height: 1.25; }
   header .sub { color: var(--muted); font-size: 13px; }
-  .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 550; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; background: var(--ok-soft); color: var(--accent); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); white-space: nowrap; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse 2.4s infinite; }
   .pill.bad { background: var(--bad-soft); color: var(--bad); }
   .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad::before, .pill.warn::before { animation: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  /* Cards */
+  .card { position: relative; background: var(--card); border: 1px solid var(--card-line); border-radius: 20px; padding: 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); animation: rise .5s both; }
+  .card:nth-of-type(2) { animation-delay: .06s; } .card:nth-of-type(3) { animation-delay: .12s; } .card:nth-of-type(4) { animation-delay: .18s; }
   .card[hidden] { display: none; }
-  .card h2 { font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
-  .tag { font-size: 11px; letter-spacing: .02em; text-transform: none; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .card h2 { font-size: 15px; font-weight: 650; margin: 0 0 4px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .card .lead { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--ok-soft); color: var(--accent); }
   .tag.bad { background: var(--bad-soft); color: var(--bad); }
 
-  .battery { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .battery .pct { font-size: 52px; font-weight: 680; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .battery .pct small { font-size: 24px; font-weight: 600; color: var(--muted); margin-left: 2px; }
-  .battery .power { color: var(--muted); }
-  .gauge { position: relative; height: 12px; border-radius: 999px; background: var(--track); margin: 18px 0 26px; }
-  .gauge .fill { height: 100%; border-radius: 999px; background: var(--accent); width: 0; transition: width .5s ease; }
-  .gauge .fill.low { background: var(--bad); }
-  .gauge .mark { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--text); opacity: .55; border-radius: 1px; }
-  .gauge .mark span { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .activity { display: grid; gap: 4px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 196px 1fr; gap: 28px; align-items: center; padding: 28px; }
+  .ring { position: relative; width: 196px; height: 196px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+  .ring .track { fill: none; stroke: var(--track); stroke-width: 12; }
+  .ring .arc { fill: none; stroke: url(#grad); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 502.65;
+    transition: stroke-dashoffset 1s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--a1) 55%, transparent)); }
+  .ring.low .arc { stroke: var(--bad); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--bad) 55%, transparent)); }
+  .ring .tick { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; opacity: .85; transform-origin: 100px 100px; transition: transform .6s; }
+  .ring .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring .pct { font-size: 54px; font-weight: 680; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .ring .pct small { font-size: 22px; font-weight: 600; color: var(--muted); margin-left: 1px; letter-spacing: 0; }
+  .ring .power { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; justify-content: center; }
+  .ring .power svg { width: 12px; height: 12px; transform: none; }
+  .hero h2 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 6px; display: block; }
+  .hero .lead { margin-bottom: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { padding: 12px 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--card-line); min-width: 0; }
+  .tile .k { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+  .tile .v { font-size: 19px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .v small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .activity { margin-top: 16px; font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
   .activity .err { color: var(--bad); }
 
-  label { display: block; font-size: 13px; font-weight: 550; margin: 0 0 6px; }
-  .field { margin-bottom: 14px; }
-  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  /* Forms */
+  label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 7px; }
+  .field { margin-bottom: 16px; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 7px; }
   .row { display: flex; gap: 12px; align-items: flex-end; }
   .row > * { flex: 1; min-width: 0; }
   .row > .fit { flex: none; }
-  input:not([type=checkbox]) { width: 100%; padding: 9px 11px; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--line); border-radius: 9px; outline: none; transition: border-color .15s, box-shadow .15s; }
-  input:not([type=checkbox]):focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  input:not([type=checkbox]) { width: 100%; height: 44px; padding: 0 14px; font: inherit; color: inherit; background: var(--field); border: 1px solid var(--card-line); border-radius: 12px; outline: none;
+    transition: border-color .15s, box-shadow .15s; }
+  input:not([type=checkbox]):hover { border-color: color-mix(in srgb, var(--text) 22%, transparent); }
+  input:not([type=checkbox]):focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+  input::placeholder { color: var(--faint); }
+  input[type=number] { -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums; }
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
   .unit { position: relative; }
-  .unit input { padding-right: 30px; }
-  .unit::after { content: "%"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .unit input { padding-right: 34px; font-size: 16px; font-weight: 600; }
+  .unit::after { content: "%"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 
-  button { padding: 9px 15px; font: inherit; font-weight: 550; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, opacity .15s; }
-  button:hover { border-color: var(--muted); }
+  button { height: 44px; padding: 0 18px; font: inherit; font-weight: 600; color: inherit; background: var(--field); border: 1px solid var(--card-line); border-radius: 12px; cursor: pointer; white-space: nowrap;
+    transition: transform .12s, border-color .15s, background .15s, box-shadow .15s, opacity .15s; }
+  button:hover { border-color: color-mix(in srgb, var(--text) 28%, transparent); }
+  button:active { transform: translateY(1px); }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-  button.primary:hover { opacity: .9; }
-  button:disabled { opacity: .5; cursor: default; }
-  button.link { border: 0; padding: 0; color: var(--muted); font-weight: 400; font-size: 13px; text-decoration: underline; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  button.primary { border: 0; color: var(--on-accent); background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 10px 24px -10px var(--a1); }
+  button.primary:hover { box-shadow: 0 14px 28px -10px var(--a1); filter: brightness(1.05); }
+  button:disabled { opacity: .5; cursor: default; transform: none; }
+  button.link { height: auto; border: 0; padding: 0; background: none; color: var(--muted); font-weight: 400; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
   .actions .spacer { flex: 1; }
 
-  .msg { font-size: 13px; margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--track); }
+  .msg { font-size: 13.5px; margin-top: 14px; padding: 11px 14px; border-radius: 12px; background: var(--field); border: 1px solid var(--card-line); }
   .msg:empty { display: none; }
-  .msg.ok { background: var(--accent-soft); color: var(--accent); }
-  .msg.err { background: var(--bad-soft); color: var(--bad); }
+  .msg.ok { background: var(--ok-soft); color: var(--accent); border-color: transparent; }
+  .msg.err { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
 
-  #found { display: grid; gap: 8px; margin-top: 10px; }
+  #found { display: grid; gap: 8px; margin-top: 12px; }
   #found:empty { display: none; }
-  #found button { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; font-weight: 400; }
-  #found button b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  #found button span { color: var(--muted); font-size: 13px; }
+  #found button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: auto; padding: 12px 14px; text-align: left; font-weight: 400; }
+  #found button:hover { border-color: var(--accent); }
+  #found button b { font-weight: 650; font-variant-numeric: tabular-nums; }
+  #found button span { color: var(--muted); font-size: 13px; text-align: right; white-space: normal; }
 
-  details { border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; }
-  summary { cursor: pointer; padding: 11px 14px; font-weight: 550; font-size: 14px; }
-  details > div { padding: 2px 14px 14px; }
-  ol { padding-left: 20px; margin: 0 0 14px; font-size: 14px; }
-  ol li { margin-bottom: 6px; }
-  code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--track); padding: 2px 6px; border-radius: 5px; user-select: all; overflow-wrap: anywhere; }
-  a { color: var(--accent); }
+  details { border: 1px solid var(--card-line); border-radius: 14px; margin-top: 12px; background: var(--field); }
+  summary { cursor: pointer; padding: 13px 16px; font-weight: 600; font-size: 14px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-right: 4px; }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details > div { padding: 2px 16px 16px; }
+  ol { list-style: none; counter-reset: step; padding: 0; margin: 0 0 16px; font-size: 14px; }
+  ol li { counter-increment: step; position: relative; padding-left: 34px; margin-bottom: 10px; }
+  ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--ok-soft); color: var(--accent); }
+  code { font: 12.5px ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--track); padding: 3px 7px; border-radius: 6px; user-select: all; overflow-wrap: anywhere; }
+  a { color: var(--accent); text-underline-offset: 3px; }
 
-  .check { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-weight: 400; font-size: 15px; cursor: pointer; }
-  .check input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent); }
+  /* Toggle */
+  .switch { display: flex; gap: 14px; align-items: center; justify-content: space-between; margin: 0; font-weight: 400; cursor: pointer; }
+  .switch b { display: block; font-weight: 600; font-size: 14.5px; }
+  .switch input { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 27px; margin: 0; border-radius: 999px; background: var(--track); border: 1px solid var(--card-line); position: relative; cursor: pointer; transition: background .2s; }
+  .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+  .switch input:checked { background: linear-gradient(135deg, var(--a1), var(--a2)); border-color: transparent; }
+  .switch input:checked::after { transform: translateX(19px); }
+  .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; padding: 4px 4px 0; }
+  footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--faint); font-size: 13px; padding: 6px 6px 0; }
   footer a { color: var(--muted); }
-  @media (max-width: 480px) { .row.stack { flex-direction: column; align-items: stretch; } .battery .pct { font-size: 44px; } }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px; }
+    .tiles { width: 100%; text-align: left; }
+    .row.stack { flex-direction: column; align-items: stretch; }
+    header .sub { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2f7d4f"/><path d="M18 4 9 18h6l-2 10 10-15h-6z" fill="#fff"/></svg>
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9 22l9.5-12.5H13z" fill="#fff"/></svg></div>
     <div>
       <h1>Smart Charge Guard</h1>
       <div class="sub" id="summary">Keeps your battery between two levels</div>
@@ -114,25 +178,38 @@
     <span class="pill warn" id="pill">Connecting</span>
   </header>
 
-  <section class="card" aria-label="Battery status">
-    <h2>Battery</h2>
-    <div class="battery">
-      <div class="pct"><span id="pct">--</span><small>%</small></div>
-      <div class="power" id="power">Reading battery…</div>
+  <section class="card hero" aria-label="Battery status">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle class="track" cx="100" cy="100" r="80"/>
+        <circle class="arc" id="arc" cx="100" cy="100" r="80"/>
+        <line class="tick" id="tickOn" x1="188" y1="100" x2="198" y2="100"/>
+        <line class="tick" id="tickOff" x1="188" y1="100" x2="198" y2="100"/>
+      </svg>
+      <div class="center">
+        <div class="pct"><span id="pct">--</span><small>%</small></div>
+        <div class="power"><svg viewBox="0 0 24 24" id="powerIcon" hidden><path d="M13.5 2 5 13.5h5.5L9 22l9.5-12.5H13z" fill="currentColor"/></svg><span id="power">Reading…</span></div>
+      </div>
     </div>
-    <div class="gauge" aria-hidden="true">
-      <div class="fill" id="fill"></div>
-      <div class="mark" id="markOn"><span>on</span></div>
-      <div class="mark" id="markOff"><span>off</span></div>
-    </div>
-    <div class="activity">
-      <div id="last">No plug action yet</div>
-      <div id="error" class="err"></div>
+    <div>
+      <h2 id="headline">Getting the battery level…</h2>
+      <p class="lead" id="subline">The plug is switched for you whenever the battery reaches one of your two levels.</p>
+      <div class="tiles">
+        <div class="tile"><div class="k">Turns on at</div><div class="v"><span id="tOn">--</span><small>%</small></div></div>
+        <div class="tile"><div class="k">Turns off at</div><div class="v"><span id="tOff">--</span><small>%</small></div></div>
+        <div class="tile"><div class="k">Last action</div><div class="v" id="tLast"><small>None yet</small></div></div>
+      </div>
+      <div class="activity">
+        <div id="last"></div>
+        <div id="error" class="err"></div>
+      </div>
     </div>
   </section>
 
   <section class="card">
     <h2>Smart plug <span class="tag" id="modeTag" hidden></span></h2>
+    <p class="lead" id="mode">Press Find plugs to search your Wi-Fi network, or type the address.</p>
     <div class="field">
       <label for="ip">Plug IP address</label>
       <div class="row">
@@ -140,7 +217,6 @@
         <button class="fit" id="find">Find plugs</button>
       </div>
       <div id="found"></div>
-      <div class="hint" id="mode">Press Find plugs to search your Wi-Fi network, or type the address.</div>
     </div>
 
     <div class="row stack">
@@ -165,7 +241,7 @@
 
   <section class="card" id="keySection" hidden>
     <h2>Device key <span class="tag" id="keyState"></span></h2>
-    <div class="hint" style="margin-top:0">This plug is paired with the eWeLink app, so commands must be encrypted with its device key. This is a one-time step.</div>
+    <p class="lead">This plug is paired with the eWeLink app, so commands must be encrypted with its device key. This is a one-time step.</p>
 
     <details id="keyAccount">
       <summary>Get the key from my eWeLink account</summary>
@@ -196,8 +272,10 @@
   </section>
 
   <section class="card" id="startupSection" hidden>
-    <h2>Options</h2>
-    <label class="check"><input type="checkbox" id="startup"><span>Start automatically when I sign in to Windows<br><span class="hint">Runs quietly in the background with an icon in the notification area.</span></span></label>
+    <label class="switch">
+      <span><b>Start when I sign in to Windows</b><span class="hint" style="margin:2px 0 0;display:block">Runs quietly in the background with an icon in the notification area.</span></span>
+      <input type="checkbox" id="startup">
+    </label>
     <div class="msg" id="startupMsg" role="status"></div>
   </section>
 
@@ -209,6 +287,7 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
+const RING = 2 * Math.PI * 80;
 let filled = false, stoppedByUser = false;
 
 async function api(path, body) {
@@ -235,16 +314,42 @@ function showConfig(c) {
   $('keyState').textContent = c.hasDeviceKey ? 'Saved' : 'Needed';
   $('keyState').className = 'tag ' + (c.hasDeviceKey ? '' : 'bad');
   if (c.mode === 'encrypted' && !c.hasDeviceKey && !$('keyAccount').dataset.touched) $('keyAccount').open = true;
-  $('markOn').style.left = c.onBelow + '%';
-  $('markOff').style.left = c.offAbove + '%';
-  $('markOn').firstElementChild.textContent = 'on ' + c.onBelow + '%';
-  $('markOff').firstElementChild.textContent = 'off ' + c.offAbove + '%';
+  $('tickOn').style.transform = `rotate(${c.onBelow * 3.6}deg)`;
+  $('tickOff').style.transform = `rotate(${c.offAbove * 3.6}deg)`;
+  $('tOn').textContent = c.onBelow;
+  $('tOff').textContent = c.offAbove;
   return c;
 }
 $('keyAccount').addEventListener('toggle', () => ($('keyAccount').dataset.touched = '1'));
 
+function showBattery(b, c) {
+  if (!b) return;
+  if (!b.hasBattery) {
+    $('pct').textContent = '--';
+    $('power').textContent = 'No battery';
+    $('headline').textContent = 'No battery found on this computer';
+    return;
+  }
+  const p = Math.max(0, Math.min(100, b.percent));
+  $('pct').textContent = p;
+  $('arc').style.strokeDashoffset = RING * (1 - p / 100);
+  $('ring').className = 'ring' + (p <= c.onBelow && !b.acConnected ? ' low' : '');
+  $('powerIcon').hidden = !b.acConnected;
+  $('power').textContent = b.acConnected ? 'Charger connected' : 'On battery';
+  if (!c.ip) {
+    $('headline').textContent = 'Choose your plug to begin';
+    $('subline').textContent = 'Find your smart plug below, set the two levels, and the rest is automatic.';
+  } else if (b.acConnected) {
+    $('headline').textContent = p >= c.offAbove ? 'Charged to your limit' : 'Charging';
+    $('subline').textContent = p >= c.offAbove ? 'The plug is being switched off to protect the battery.' : `The plug will switch off when the battery reaches ${c.offAbove}%.`;
+  } else {
+    $('headline').textContent = p <= c.onBelow ? 'Battery low' : 'Running on battery';
+    $('subline').textContent = p <= c.onBelow ? 'The plug is being switched on to start charging.' : `The plug will switch on when the battery falls to ${c.onBelow}%.`;
+  }
+}
+
 async function refresh() {
-  if (stoppedByUser) return;
+  if (stoppedByUser || document.hidden) return; // no work while the tab is in the background
   try {
     const s = await api('/api/status');
     const c = showConfig(s.config);
@@ -253,28 +358,24 @@ async function refresh() {
     $('version').textContent = s.version ? 'v' + s.version : '';
     $('startupSection').hidden = !s.startup.supported;
     $('startup').checked = s.startup.enabled;
+    showBattery(s.battery, c);
 
-    const b = s.battery;
-    if (b && b.hasBattery) {
-      $('pct').textContent = b.percent;
-      $('power').textContent = b.acConnected ? 'Charger connected' : 'Running on battery';
-      $('fill').style.width = Math.max(0, Math.min(100, b.percent)) + '%';
-      $('fill').className = 'fill' + (b.percent <= c.onBelow ? ' low' : '');
-    } else if (b) {
-      $('pct').textContent = '--';
-      $('power').textContent = 'No battery found on this computer';
-    }
-    $('last').textContent = s.lastAction ? `Plug turned ${s.lastAction.action.toUpperCase()} at ${time(s.lastAction.at)} (${s.lastAction.reason})` : 'No plug action yet';
+    const a = s.lastAction;
+    $('tLast').textContent = '';
+    if (a) { $('tLast').textContent = a.action.toUpperCase() + ' '; const t = document.createElement('small'); t.textContent = time(a.at); $('tLast').append(t); }
+    else { const t = document.createElement('small'); t.textContent = 'None yet'; $('tLast').append(t); }
+    $('last').textContent = a ? `Plug turned ${a.action} at ${time(a.at)} (${a.reason}).` : '';
     $('error').textContent = s.lastError ? `${time(s.lastError.at)}: ${s.lastError.message}` : '';
 
     if (!c.ip) pill('Setup needed', 'warn');
     else if (c.mode === 'encrypted' && !c.hasDeviceKey) pill('Device key needed', 'warn');
     else if (s.lastError) pill('Plug problem', 'bad');
-    else pill('Active');
-    $('summary').textContent = c.ip ? `Plug turns on at ${c.onBelow}% and off at ${c.offAbove}%` : 'Keeps your battery between two levels';
+    else pill('Protecting');
+    $('summary').textContent = c.ip ? `Plug on at ${c.onBelow}%, off at ${c.offAbove}%` : 'Keeps your battery between two levels';
   } catch {
     pill('Not running', 'bad');
-    $('power').textContent = 'The app is not running. Start it with: smart-charge-guard';
+    $('headline').textContent = 'The app is not running';
+    $('subline').textContent = 'Start it again with the command: smart-charge-guard';
   }
 }
 
@@ -344,7 +445,8 @@ $('quit').onclick = async () => {
   try { await api('/api/quit', {}); } catch {}
   stoppedByUser = true;
   pill('Stopped', 'bad');
-  $('power').textContent = 'Stopped. Start it again with: smart-charge-guard';
+  $('headline').textContent = 'Stopped';
+  $('subline').textContent = 'Start it again with the command: smart-charge-guard';
 };
 
 // Result of the eWeLink sign-in comes back in the address.
@@ -355,6 +457,7 @@ if (location.search) history.replaceState(null, '', '/');
 
 refresh();
 setInterval(refresh, 5000);
+document.addEventListener('visibilitychange', refresh);
 </script>
 </body>
 </html>
