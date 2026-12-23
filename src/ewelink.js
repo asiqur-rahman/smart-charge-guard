@@ -69,8 +69,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function send(cfg, path, data, retries = 3) {
   let lastErr;
   for (let i = 0; i < retries; i++) {
+    let payload;
     try {
-      const reply = await postJson(cfg.ip, cfg.port || 8081, path, buildPayload(cfg, data));
+      payload = buildPayload(cfg, data);
+    } catch (e) {
+      throw Object.assign(e, { fatal: true }); // incomplete settings: retrying cannot help
+    }
+    try {
+      const reply = await postJson(cfg.ip, cfg.port || 8081, path, payload);
       if (reply.error !== 0) {
         const hint = cfg.mode === 'encrypted' ? ' (wrong device key?)' : '';
         throw Object.assign(new Error(`Plug rejected the command, error ${reply.error}${hint}`), { fatal: true });
@@ -78,7 +84,7 @@ async function send(cfg, path, data, retries = 3) {
       return reply;
     } catch (e) {
       lastErr = e;
-      if (e.fatal || /required|missing/.test(e.message)) break;
+      if (e.fatal) break;
       await sleep(500 * (i + 1));
     }
   }

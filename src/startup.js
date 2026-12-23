@@ -21,7 +21,7 @@ function setEnabled(on) {
   const cli = path.join(__dirname, '..', 'bin', 'cli.js');
   const vbs = [
     'Set sh = CreateObject("WScript.Shell")',
-    `sh.Run """${process.execPath}"" ""${cli}"" --no-open", 0, False`,
+    `sh.Run """${process.execPath}"" ""${cli}"" --foreground --no-open", 0, False`,
     '',
   ].join('\r\n');
   fs.writeFileSync(launcher, vbs, 'ascii');

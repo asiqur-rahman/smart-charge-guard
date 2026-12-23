@@ -6,6 +6,7 @@ const config = require('./config');
 const { discover } = require('./discover');
 const oauth = require('./oauth');
 const startup = require('./startup');
+const { version } = require('../package.json');
 
 const PAGE = path.join(__dirname, '..', 'public', 'index.html');
 
@@ -32,14 +33,14 @@ function publicConfig(cfg) {
   return { ...rest, hasDeviceKey: !!deviceKey }; // the key itself never leaves the process
 }
 
-function startServer(controller, log, port) {
+function startServer(controller, log, port, { onQuit = () => {} } = {}) {
   const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const redirect = `http://127.0.0.1:${port}/callback`;
   let pendingSignIn = null; // { state, appId, appSecret, at } kept in memory only
 
   const server = http.createServer(async (req, res) => {
     const json = (code, obj) => {
-      res.writeHead(code, { 'Content-Type': 'application/json' });
+      res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
       res.end(JSON.stringify(obj));
     };
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
@@ -51,11 +52,18 @@ function startServer(controller, log, port) {
 
       switch (route) {
         case 'GET /': {
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.writeHead(200, {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'no-referrer',
+            'Content-Security-Policy': "default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+          });
           return res.end(fs.readFileSync(PAGE));
         }
         case 'GET /api/status':
           return json(200, {
+            version,
             config: publicConfig(config.load()),
             redirectUrl: redirect,
             startup: { supported: startup.supported, enabled: startup.isEnabled() },
@@ -87,6 +95,12 @@ function startServer(controller, log, port) {
           const body = await readBody(req);
           await controller.switchPlug(!!body.on, 'manual');
           return json(200, { ok: true });
+        }
+
+        case 'POST /api/quit': {
+          await readBody(req);
+          json(200, { ok: true });
+          return setImmediate(onQuit);
         }
 
         case 'POST /api/startup': {

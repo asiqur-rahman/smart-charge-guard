@@ -1,18 +1,20 @@
 {
   "name": "smart-charge-guard",
-  "version": "1.0.0",
-  "description": "Keep a laptop battery between two charge levels by switching a smart plug on the charger over the local network. One command, everything else in the browser.",
+  "version": "1.1.0",
+  "description": "Automatically keeps a laptop battery between two charge levels by switching a smart plug on the charger. Local-network control, browser-based setup and a system tray icon.",
   "keywords": [
     "battery",
     "laptop",
     "charging",
     "charge-limit",
     "battery-health",
+    "battery-saver",
     "smart-plug",
     "ewelink",
     "sonoff",
     "home-automation",
-    "lan"
+    "system-tray",
+    "cli"
   ],
   "license": "MIT",
   "author": "Md. Asiqur Rahman Khan (https://github.com/asiqur-rahman)",
@@ -33,6 +35,7 @@
     "src",
     "public",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
