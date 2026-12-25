@@ -7,12 +7,14 @@ const HELP = `smart-charge-guard ${version}
 Keep your laptop battery between two charge levels with a smart plug.
 
 Usage:
-  smart-charge-guard               start in the background and open the settings page
-  smart-charge-guard --no-open     start in the background without opening the browser
-  smart-charge-guard --foreground  run in this terminal (Ctrl+C to stop)
-  smart-charge-guard status        show whether it is running and the battery level
-  smart-charge-guard stop          stop the background app
-  smart-charge-guard --version
+  scg               start in the background and open the settings page
+  scg --no-open     start in the background without opening the browser
+  scg --foreground  run in this terminal (Ctrl+C to stop)
+  scg status        show whether it is running and the battery level
+  scg stop          stop the background app
+  scg --version
+
+The full name "smart-charge-guard" works in place of "scg".
 
 Plug address, battery levels, device key and start at sign-in are all set on
 the settings page.`;
@@ -56,11 +58,11 @@ async function main() {
   if (has('--foreground')) return app.runForeground({ open });
 
   if (!(await app.startBackground())) {
-    throw new Error(`The app did not start. See ${logFile}, or run "smart-charge-guard --foreground" to see the error.`);
+    throw new Error(`The app did not start. See ${logFile}, or run "scg --foreground" to see the error.`);
   }
   console.log(`Smart Charge Guard is running in the background. Settings page: ${app.pageUrl()}`);
   if (process.platform === 'win32') console.log('Look for its icon in the notification area (system tray).');
-  console.log('Stop it with: smart-charge-guard stop');
+  console.log('Stop it with: scg stop');
   if (open) app.openBrowser(app.pageUrl());
 }
 

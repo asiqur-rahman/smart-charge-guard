@@ -28,7 +28,7 @@ Smart Charge Guard watches the laptop's battery and switches a smart plug on the
 
 ## Features
 
-- **One command.** Install globally, run `smart-charge-guard`, and do everything else in the browser.
+- **One command.** Install globally, run `scg`, and do everything else in the browser.
 - **Runs in the background.** The app keeps working after you close the terminal.
 - **Tray icon.** On Windows, an icon in the notification area shows the battery level; click it to open the settings page, or right-click to quit.
 - **Local control.** Commands go straight to the plug over Wi-Fi.
@@ -52,8 +52,10 @@ npm install -g smart-charge-guard
 ## Quick start
 
 ```sh
-smart-charge-guard
+scg
 ```
+
+`scg` is the short name of the command; the full name `smart-charge-guard` works the same way.
 
 The app starts in the background, shows its icon in the notification area (Windows), and opens the settings page at `http://127.0.0.1:4517`.
 
@@ -63,18 +65,18 @@ The app starts in the background, shows its icon in the notification area (Windo
 4. Press **Test ON** and **Test OFF** to confirm the plug responds.
 5. Tick **Start automatically when I sign in to Windows** to keep it running after a restart.
 
-To get back to the settings page later, click the tray icon or run `smart-charge-guard` again.
+To get back to the settings page later, click the tray icon or run `scg` again.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `smart-charge-guard` | Start in the background and open the settings page. If already running, just open the page |
-| `smart-charge-guard --no-open` | Start in the background without opening the browser |
-| `smart-charge-guard --foreground` | Run in the current terminal and print the log; stop with Ctrl+C |
-| `smart-charge-guard status` | Show whether it is running, the battery level and the last action |
-| `smart-charge-guard stop` | Stop the background app |
-| `smart-charge-guard --version` | Print the installed version |
+| `scg` | Start in the background and open the settings page. If already running, just open the page |
+| `scg --no-open` | Start in the background without opening the browser |
+| `scg --foreground` | Run in the current terminal and print the log; stop with Ctrl+C |
+| `scg status` | Show whether it is running, the battery level and the last action |
+| `scg stop` | Stop the background app |
+| `scg --version` | Print the installed version |
 
 ## Device key
 
@@ -137,7 +139,7 @@ If `config.json` becomes unreadable, the app sets it aside as `config.damaged-<t
 
 ## Troubleshooting
 
-**The tray icon is not visible.** Windows hides new icons in the overflow area: click the `^` arrow next to the clock, then drag the green lightning icon onto the taskbar to keep it visible. Alternatively open Settings > Personalization > Taskbar > Other system tray icons and switch on the entry named "Windows PowerShell" (the icon is drawn by a small PowerShell helper, so Windows lists it under that name). `smart-charge-guard status` confirms whether the app is running.
+**The tray icon is not visible.** Windows hides new icons in the overflow area: click the `^` arrow next to the clock, then drag the green lightning icon onto the taskbar to keep it visible. Alternatively open Settings > Personalization > Taskbar > Other system tray icons and switch on the entry named "Windows PowerShell" (the icon is drawn by a small PowerShell helper, so Windows lists it under that name). `scg status` confirms whether the app is running.
 
 **Find plugs shows nothing.** Check that the laptop and the plug are on the same Wi-Fi network and not separated by a guest network or client isolation. Firewalls that block mDNS (UDP port 5353, eWeLink) or UDP broadcasts (port 6095, CozyLife) also prevent discovery; typing the IP address still works.
 
@@ -151,7 +153,7 @@ If `config.json` becomes unreadable, the app sets it aside as `config.damaged-<t
 
 **The plug turns on but the battery does not charge.** Confirm the charger is plugged into the smart plug. If your laptop has its own charge limit set below your "turn off" level, the battery never reaches that level and the plug stays on.
 
-**Something else.** Run `smart-charge-guard --foreground` to watch the log live, or read `app.log`.
+**Something else.** Run `scg --foreground` to watch the log live, or read `app.log`.
 
 ## Security and privacy
 

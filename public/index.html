@@ -375,7 +375,7 @@ async function refresh() {
   } catch {
     pill('Not running', 'bad');
     $('headline').textContent = 'The app is not running';
-    $('subline').textContent = 'Start it again with the command: smart-charge-guard';
+    $('subline').textContent = 'Start it again with the command: scg';
   }
 }
 
@@ -446,7 +446,7 @@ $('quit').onclick = async () => {
   stoppedByUser = true;
   pill('Stopped', 'bad');
   $('headline').textContent = 'Stopped';
-  $('subline').textContent = 'Start it again with the command: smart-charge-guard';
+  $('subline').textContent = 'Start it again with the command: scg';
 };
 
 // Result of the eWeLink sign-in comes back in the address.
